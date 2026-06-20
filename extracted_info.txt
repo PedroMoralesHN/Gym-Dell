@@ -1,0 +1,382 @@
+
+
+=== REQUISITOS ===
+import type { Requirement } from '../types';
+
+export const functionalRequirements: Requirement[] = [
+  {
+    id: 'RF-01',
+    title: 'Consultar catalogo bibliografico',
+    type: 'Funcional',
+    priority: 'Must',
+    status: 'Validado',
+    description: 'El sistema debe permitir busquedas por titulo, autor, ISBN, categoria, editorial y disponibilidad.',
+    acceptanceCriterion: 'Dado un termino de busqueda valido, el sistema muestra resultados con disponibilidad visible.',
+  },
+  {
+    id: 'RF-02',
+    title: 'Gestionar prestamos de ejemplares',
+    type: 'Funcional',
+    priority: 'Must',
+    status: 'Validado',
+    description: 'El bibliotecario debe poder registrar prestamos, fechas de entrega y fechas limite de devolucion.',
+    acceptanceCriterion: 'Dado un usuario activo y un ejemplar disponible, el prestamo queda registrado con fecha limite.',
+  },
+  {
+    id: 'RF-03',
+    title: 'Reservar libros disponibles',
+    type: 'Funcional',
+    priority: 'Should',
+    status: 'En revision',
+    description: 'Estudiantes y docentes deben poder reservar ejemplares disponibles por un periodo limitado.',
+    acceptanceCriterion: 'Dado un ejemplar disponible, la reserva se crea y muestra una fecha de expiracion.',
+  },
+  {
+    id: 'RF-04',
+    title: 'Registrar devoluciones y sanciones',
+    type: 'Funcional',
+    priority: 'Must',
+    status: 'Validado',
+    description: 'El sistema debe actualizar la disponibilidad y calcular sanciones por retraso cuando corresponda.',
+    acceptanceCriterion: 'Dado un prestamo vencido, la devolucion genera sancion y actualiza el estado del ejemplar.',
+  },
+  {
+    id: 'RF-05',
+    title: 'Administrar usuarios universitarios',
+    type: 'Funcional',
+    priority: 'Should',
+    status: 'Pendiente',
+    description: 'El personal autorizado debe gestionar estudiantes, docentes, bibliotecarios y sus estados de cuenta.',
+    acceptanceCriterion: 'Dado un usuario registrado, el administrador puede actualizar su rol, estado y datos basicos.',
+  },
+  {
+    id: 'RF-06',
+    title: 'Emitir reportes de uso',
+    type: 'Funcional',
+    priority: 'Could',
+    status: 'Pendiente',
+    description: 'La biblioteca debe consultar reportes de prestamos, devoluciones tardias y libros mas solicitados.',
+    acceptanceCriterion: 'Dado un rango de fechas, el reporte muestra indicadores de uso y libros mas solicitados.',
+  },
+];
+
+export const nonFunctionalRequirements: Requirement[] = [
+  {
+    id: 'RNF-01',
+    title: 'Disponibilidad durante horario academico',
+    type: 'No funcional',
+    priority: 'Must',
+    status: 'Validado',
+    description: 'La plataforma objetivo debe estar disponible durante jornadas academicas y periodos de evaluacion.',
+    acceptanceCriterion: 'Dado horario academico activo, los usuarios pueden acceder al sistema sin interrupciones criticas.',
+  },
+  {
+    id: 'RNF-02',
+    title: 'Tiempo de respuesta de busqueda',
+    type: 'No funcional',
+    priority: 'Should',
+    status: 'En revision',
+    description: 'Las consultas del catalogo deberian responder en menos de dos segundos bajo carga normal.',
+    acceptanceCriterion: 'Dado una busqueda comun, el sistema responde dentro del umbral definido de rendimiento.',
+  },
+  {
+    id: 'RNF-03',
+    title: 'Trazabilidad de operaciones',
+    type: 'No funcional',
+    priority: 'Must',
+    status: 'Validado',
+    description: 'Prestamos, devoluciones, reservas y sanciones deben conservar auditoria de usuario, fecha y accion.',
+    acceptanceCriterion: 'Dado una operacion critica, el sistema conserva usuario, fecha, accion y resultado.',
+  },
+  {
+    id: 'RNF-04',
+    title: 'Accesibilidad basica',
+    type: 'No funcional',
+    priority: 'Should',
+    status: 'Pendiente',
+    description: 'La interfaz debe usar contraste legible, navegacion por teclado y etiquetas claras.',
+    acceptanceCriterion: 'Dado un usuario navegando por teclado, puede recorrer las acciones principales sin bloqueo.',
+  },
+  {
+    id: 'RNF-05',
+    title: 'Integracion con carnet universitario',
+    type: 'No funcional',
+    priority: 'Won\'t',
+    status: 'Pendiente',
+    description: 'La validacion fisica con lector de carnet queda fuera de alcance para la primera version.',
+    acceptanceCriterion: 'Dado el alcance de la primera version, no se solicita integracion con lector fisico.',
+  },
+];
+
+export const requirements: Requirement[] = [...functionalRequirements, ...nonFunctionalRequirements];
+
+
+=== USER STORIES ===
+import type { UserStory } from '../types';
+
+export const userStories: UserStory[] = [
+  {
+    id: 'HU-01',
+    role: 'estudiante',
+    goal: 'buscar libros por titulo, autor o categoria',
+    benefit: 'encontrar rapidamente material disponible para sus clases',
+    priority: 'Must',
+    acceptanceCriteria: [
+      'Dado que el estudiante esta en el catalogo, Cuando ingresa un termino de busqueda, Entonces el sistema muestra libros coincidentes.',
+      'Dado que existen ejemplares disponibles, Cuando se muestran los resultados, Entonces cada libro indica su disponibilidad.',
+    ],
+  },
+  {
+    id: 'HU-02',
+    role: 'docente',
+    goal: 'reservar bibliografia para un curso',
+    benefit: 'asegurar acceso a recursos academicos antes de una clase',
+    priority: 'Should',
+    acceptanceCriteria: [
+      'Dado que el docente encuentra un libro disponible, Cuando confirma la reserva, Entonces el sistema registra la solicitud.',
+      'Dado que la reserva fue creada, Cuando el docente consulta su cuenta, Entonces ve la fecha limite para retirar el ejemplar.',
+    ],
+  },
+  {
+    id: 'HU-03',
+    role: 'bibliotecario',
+    goal: 'registrar prestamos de ejemplares',
+    benefit: 'mantener control actualizado de libros entregados',
+    priority: 'Must',
+    acceptanceCriteria: [
+      'Dado que el usuario esta activo, Cuando el bibliotecario registra el prestamo, Entonces el ejemplar cambia a estado prestado.',
+      'Dado que el prestamo fue registrado, Cuando se consulta el detalle, Entonces aparece la fecha limite de devolucion.',
+    ],
+  },
+  {
+    id: 'HU-04',
+    role: 'bibliotecario',
+    goal: 'registrar devoluciones y sanciones por retraso',
+    benefit: 'actualizar disponibilidad y aplicar reglas de la biblioteca',
+    priority: 'Must',
+    acceptanceCriteria: [
+      'Dado que un ejemplar prestado es devuelto, Cuando la fecha limite no ha vencido, Entonces el ejemplar queda disponible.',
+      'Dado que un ejemplar se devuelve tarde, Cuando se registra la devolucion, Entonces el sistema calcula una sancion.',
+    ],
+  },
+  {
+    id: 'HU-05',
+    role: 'director de biblioteca',
+    goal: 'consultar reportes de uso del catalogo',
+    benefit: 'tomar decisiones sobre adquisiciones y demanda academica',
+    priority: 'Could',
+    acceptanceCriteria: [
+      'Dado que existen prestamos registrados, Cuando el director abre reportes, Entonces ve libros mas prestados por periodo.',
+      'Dado que hay devoluciones tardias, Cuando revisa indicadores, Entonces ve el total de retrasos y sanciones.',
+    ],
+  },
+];
+
+
+=== BACKLOG ===
+import type { BacklogItem } from '../types';
+
+export const backlog: BacklogItem[] = [
+  {
+    id: 'BL-01',
+    title: 'Vista de catalogo con filtros por titulo, autor, categoria e ISBN',
+    sprint: 'Sprint 1',
+    effort: 8,
+    priority: 'Must',
+    status: 'En progreso',
+  },
+  {
+    id: 'BL-02',
+    title: 'Ficha de libro con ejemplares y disponibilidad',
+    sprint: 'Sprint 1',
+    effort: 5,
+    priority: 'Must',
+    status: 'Por hacer',
+  },
+  {
+    id: 'BL-03',
+    title: 'Flujo de prestamo administrado por bibliotecario',
+    sprint: 'Sprint 2',
+    effort: 8,
+    priority: 'Must',
+    status: 'Por hacer',
+  },
+  {
+    id: 'BL-04',
+    title: 'Flujo de devolucion con calculo de sanciones',
+    sprint: 'Sprint 2',
+    effort: 8,
+    priority: 'Must',
+    status: 'Por hacer',
+  },
+  {
+    id: 'BL-05',
+    title: 'Modulo de reservas para docentes y estudiantes',
+    sprint: 'Sprint 3',
+    effort: 5,
+    priority: 'Should',
+    status: 'Por hacer',
+  },
+  {
+    id: 'BL-06',
+    title: 'Reportes de prestamos y libros mas solicitados',
+    sprint: 'Sprint 4',
+    effort: 3,
+    priority: 'Could',
+    status: 'Por hacer',
+  },
+  {
+    id: 'BL-07',
+    title: 'Base documental del blueprint en React, Tailwind y Mermaid',
+    sprint: 'Sprint 0',
+    effort: 5,
+    priority: 'Must',
+    status: 'Listo',
+  },
+];
+
+
+=== DIAGRAMAS ===
+export const diagrams = {
+  architecture: `flowchart LR
+    U[Usuarios universitarios] --> UI[Aplicacion web React]
+    UI --> C[Modulo Catalogo]
+    UI --> P[Modulo Prestamos]
+    UI --> R[Modulo Reservas]
+    UI --> A[Modulo Administracion]
+    C --> M[Datos mock TypeScript]
+    P --> M
+    R --> M
+    A --> M
+    UI --> D[Mermaid.js para documentacion]`,
+  uml: `classDiagram
+    class Usuario {
+      +string id
+      +string nombre
+      +string rol
+      +string estado
+    }
+    class Libro {
+      +string isbn
+      +string titulo
+      +string autor
+      +string categoria
+    }
+    class Ejemplar {
+      +string codigo
+      +string estado
+      +string ubicacion
+    }
+    class Prestamo {
+      +Date fechaPrestamo
+      +Date fechaLimite
+      +Date fechaDevolucion
+      +calcularRetraso()
+    }
+    class Reserva {
+      +Date fechaSolicitud
+      +Date fechaExpiracion
+      +string estado
+    }
+    class Sancion {
+      +number monto
+      +string motivo
+      +string estado
+    }
+    Usuario "1" --> "*" Prestamo
+    Usuario "1" --> "*" Reserva
+    Libro "1" --> "*" Ejemplar
+    Ejemplar "1" --> "*" Prestamo
+    Ejemplar "1" --> "*" Reserva
+    Prestamo "0..1" --> "1" Sancion`,
+  er: `erDiagram
+    USUARIO ||--o{ PRESTAMO : realiza
+    USUARIO ||--o{ RESERVA : solicita
+    LIBRO ||--o{ EJEMPLAR : posee
+    EJEMPLAR ||--o{ PRESTAMO : registra
+    EJEMPLAR ||--o{ RESERVA : aparta
+    PRESTAMO ||--o| SANCION : genera
+    USUARIO {
+      string id
+      string nombre
+      string correo
+      string rol
+      string estado
+    }
+    LIBRO {
+      string isbn
+      string titulo
+      string autor
+      string categoria
+      string editorial
+    }
+    EJEMPLAR {
+      string codigo
+      string estado
+      string ubicacion
+      string isbn
+    }
+    PRESTAMO {
+      string id
+      date fecha_prestamo
+      date fecha_limite
+      date fecha_devolucion
+    }
+    RESERVA {
+      string id
+      date fecha_solicitud
+      date fecha_expiracion
+      string estado
+    }
+    SANCION {
+      string id
+      decimal monto
+      string motivo
+      string estado
+    }`,
+  flows: `sequenceDiagram
+    participant US as Usuario
+    participant CAT as Catalogo
+    participant BIB as Bibliotecario
+    participant SIS as Sistema
+    US->>CAT: Busca libro por criterio
+    CAT->>SIS: Consulta disponibilidad
+    SIS-->>CAT: Retorna ejemplares disponibles
+    US->>CAT: Solicita reserva
+    CAT->>SIS: Registra reserva temporal
+    US->>BIB: Retira ejemplar
+    BIB->>SIS: Convierte reserva en prestamo
+    SIS-->>BIB: Confirma fecha limite
+    US->>BIB: Devuelve ejemplar
+    BIB->>SIS: Registra devolucion
+    SIS-->>BIB: Actualiza disponibilidad y sancion si aplica`,
+};
+
+
+=== ARQUITECTURA ===
+const layers = [
+  {
+    name: 'Presentation/UI',
+    responsibility:
+      'Contiene pantallas, componentes, formularios y estados de interfaz. En biblioteca, aqui viven la busqueda de catalogo, la vista de reservas y el panel del bibliotecario.',
+    examples: ['CatalogSearchPage', 'LoanForm', 'ReservationCard'],
+  },
+  {
+    name: 'Application/Use Cases',
+    responsibility:
+      'Orquesta acciones del sistema sin depender de detalles visuales o de base de datos. Define casos como reservar libro, registrar prestamo o calcular devolucion.',
+    examples: ['SearchBooksUseCase', 'CreateReservationUseCase', 'RegisterLoanUseCase'],
+  },
+  {
+    name: 'Domain/Entities',
+    responsibility:
+      'Concentra reglas de negocio puras. Define entidades como Libro, Ejemplar, Usuario, Prestamo y Sancion con sus invariantes.',
+    examples: ['Book', 'Copy', 'Loan', 'Penalty'],
+  },
+  {
+    name: 'Infrastructure/Database',
+    responsibility:
+      'Resuelve detalles externos: persistencia, consultas, adaptadores de API y repositorios concretos. Puede cambiar sin alterar reglas de dominio.',
+    examples: ['SqlBookRepository', 'LoanApiClient', 'UniversityUserGateway'],
+  },
+];

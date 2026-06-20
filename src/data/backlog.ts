@@ -1,0 +1,60 @@
+import type { BacklogItem } from '../types/docs';
+
+export const backlog: BacklogItem[] = [
+  {
+    id: 'BL-01',
+    title: 'UI/UX Base y Layout con Sidebar oscuro',
+    sprint: 'Sprint 1',
+    effort: 5,
+    priority: 'Must',
+    status: 'Listo',
+  },
+  {
+    id: 'BL-02',
+    title: 'Módulo CRUD de Clientes',
+    sprint: 'Sprint 2',
+    effort: 8,
+    priority: 'Must',
+    status: 'Listo',
+  },
+  {
+    id: 'BL-03',
+    title: 'Módulo de Planes y Membresías',
+    sprint: 'Sprint 2',
+    effort: 5,
+    priority: 'Must',
+    status: 'Listo',
+  },
+  {
+    id: 'BL-04',
+    title: 'Módulo de Agenda de Clases',
+    sprint: 'Sprint 2',
+    effort: 5,
+    priority: 'Must',
+    status: 'Listo',
+  },
+  {
+    id: 'BL-05',
+    title: 'Dashboard Inteligente con métricas conectadas',
+    sprint: 'Sprint 3',
+    effort: 8,
+    priority: 'Must',
+    status: 'Listo',
+  },
+  {
+    id: 'BL-06',
+    title: 'Pantalla de Login y Rutas Protegidas',
+    sprint: 'Sprint 3',
+    effort: 5,
+    priority: 'Must',
+    status: 'Listo',
+  },
+  {
+    id: 'BL-07',
+    title: 'Integración de Documentación Técnica en Configuración',
+    sprint: 'Sprint 4',
+    effort: 8,
+    priority: 'Should',
+    status: 'Listo',
+  },
+];
